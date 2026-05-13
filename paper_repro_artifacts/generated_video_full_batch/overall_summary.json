@@ -1,0 +1,491 @@
+{
+  "batch_name": "full_batch_252_remote_20260422_r16b",
+  "batch_root": "runs/generated_video_batch/full_batch_252_remote_20260422_r16b",
+  "dataset_root": "external_artifacts/gen_dataset/gen_datas",
+  "requested_clip_count": 252,
+  "status_summary": {
+    "prepare_hand_scene": {
+      "pending": 0,
+      "pass": 250,
+      "fail": 2,
+      "skipped": 0
+    },
+    "prepare_fp_scene": {
+      "pending": 0,
+      "pass": 252,
+      "fail": 0,
+      "skipped": 0
+    },
+    "hamer_infer": {
+      "pending": 0,
+      "pass": 250,
+      "fail": 2,
+      "skipped": 0
+    },
+    "export_hand_sequence": {
+      "pending": 0,
+      "pass": 245,
+      "fail": 7,
+      "skipped": 0
+    },
+    "foundationpose_infer": {
+      "pending": 0,
+      "pass": 247,
+      "fail": 5,
+      "skipped": 0
+    },
+    "export_object_sequence": {
+      "pending": 0,
+      "pass": 252,
+      "fail": 0,
+      "skipped": 0
+    },
+    "build_piom_package": {
+      "pending": 0,
+      "pass": 245,
+      "fail": 7,
+      "skipped": 0
+    },
+    "build_parsed_sequence": {
+      "pending": 0,
+      "pass": 245,
+      "fail": 7,
+      "skipped": 0
+    },
+    "piom_infer": {
+      "pending": 0,
+      "pass": 245,
+      "fail": 7,
+      "skipped": 0
+    }
+  },
+  "runtime_summary": {
+    "run_name": "full_batch_252",
+    "start_time": "2026-04-22T10:35:22+08:00",
+    "end_time": "2026-04-22T13:52:23+08:00",
+    "total_duration_sec": 11821.0,
+    "stages": {
+      "prepare_hand_scene": {
+        "start_time": "2026-04-22T10:35:22+08:00",
+        "end_time": "2026-04-22T10:38:48+08:00",
+        "duration_sec": 206.0
+      },
+      "prepare_fp_scene": {
+        "start_time": "2026-04-22T10:38:48+08:00",
+        "end_time": "2026-04-22T10:40:31+08:00",
+        "duration_sec": 103.0
+      },
+      "hamer_infer": {
+        "start_time": "2026-04-22T10:40:31+08:00",
+        "end_time": "2026-04-22T11:35:51+08:00",
+        "duration_sec": 3320.0
+      },
+      "export_hand_sequence": {
+        "start_time": "2026-04-22T11:35:51+08:00",
+        "end_time": "2026-04-22T11:39:14+08:00",
+        "duration_sec": 203.0
+      },
+      "foundationpose_infer": {
+        "start_time": "2026-04-22T11:39:14+08:00",
+        "end_time": "2026-04-22T13:31:58+08:00",
+        "duration_sec": 6764.0
+      },
+      "export_object_sequence": {
+        "start_time": "2026-04-22T13:31:59+08:00",
+        "end_time": "2026-04-22T13:34:07+08:00",
+        "duration_sec": 128.0
+      },
+      "build_piom_package": {
+        "start_time": "2026-04-22T13:34:08+08:00",
+        "end_time": "2026-04-22T13:38:49+08:00",
+        "duration_sec": 281.0
+      },
+      "build_parsed_sequence": {
+        "start_time": "2026-04-22T13:38:49+08:00",
+        "end_time": "2026-04-22T13:42:43+08:00",
+        "duration_sec": 234.0
+      },
+      "piom_infer": {
+        "start_time": "2026-04-22T13:42:43+08:00",
+        "end_time": "2026-04-22T13:52:23+08:00",
+        "duration_sec": 580.0
+      }
+    },
+    "hamer_infer_summary": {
+      "generated_at_utc": "2026-04-22T03:35:48.262497+00:00",
+      "scene_count": 250,
+      "failed_count": 0,
+      "device": "cuda:1",
+      "item_count": 250
+    },
+    "foundationpose_infer_summary": {
+      "generated_at_utc": "2026-04-22T05:31:58.879542+00:00",
+      "scene_count": 252,
+      "failed_count": 5,
+      "gpu": "7",
+      "item_count": 252
+    },
+    "piom_infer_summary": {
+      "generated_at_utc": "2026-04-22T05:52:22.925467+00:00",
+      "parsed_count": 245,
+      "failed_count": 0,
+      "device": "cuda:1",
+      "checkpoint": "./_DATA/paper_repro/dexycb/derived/piom_training_runs/engineering_exploratory_piom_v1_modalityfix_s0_pt5s_ft320_lr1e5_temporalplusscale_20260412_r16b/finetune_last.pt",
+      "item_count": 245
+    }
+  },
+  "proxy_summary": {
+    "proxy_count": 245,
+    "valid_frame_ratio": {
+      "count": 245,
+      "mean": 0.8963,
+      "median": 1.0,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "valid_frame_ratio_counts": {
+      "eq_1_0": 179,
+      "ge_0_9": 179,
+      "lt_0_5": 14
+    },
+    "metrics": {
+      "hand_object_min_distance_mm": {
+        "unit": "mm",
+        "before": {
+          "count": 245,
+          "mean": 682.8875,
+          "median": 239.7871,
+          "min": 0.0,
+          "max": 37635.4459
+        },
+        "after": {
+          "count": 245,
+          "mean": 674.6366,
+          "median": 224.4218,
+          "min": 0.0,
+          "max": 37631.7601
+        },
+        "reduction": {
+          "count": 245,
+          "mean": 8.2509,
+          "median": 7.7052,
+          "min": -13.8181,
+          "max": 37.4917
+        },
+        "improved_count": 207,
+        "not_improved_count": 38
+      },
+      "jk_hand_mm": {
+        "unit": "mm",
+        "before": {
+          "count": 245,
+          "mean": 7692.413,
+          "median": 1125.4283,
+          "min": 0.0,
+          "max": 963684.5703
+        },
+        "after": {
+          "count": 245,
+          "mean": 7695.1757,
+          "median": 1124.9315,
+          "min": 0.0,
+          "max": 963690.0635
+        },
+        "reduction": {
+          "count": 245,
+          "mean": -2.7627,
+          "median": -1.1813,
+          "min": -47.6944,
+          "max": 30.6188
+        },
+        "improved_count": 105,
+        "not_improved_count": 140
+      },
+      "jk_object_mm": {
+        "unit": "mm",
+        "before": {
+          "count": 245,
+          "mean": 8.1759,
+          "median": 8.1253,
+          "min": 0.36,
+          "max": 23.4447
+        },
+        "after": {
+          "count": 245,
+          "mean": 8.2761,
+          "median": 8.2794,
+          "min": 0.6005,
+          "max": 23.4911
+        },
+        "reduction": {
+          "count": 245,
+          "mean": -0.1002,
+          "median": -0.0901,
+          "min": -0.2932,
+          "max": 0.0342
+        },
+        "improved_count": 6,
+        "not_improved_count": 239
+      },
+      "pose_jump_ratio": {
+        "unit": "ratio",
+        "before": {
+          "count": 245,
+          "mean": 0.0259,
+          "median": 0.0168,
+          "min": 0.0,
+          "max": 0.2269
+        },
+        "after": {
+          "count": 245,
+          "mean": 0.026,
+          "median": 0.0168,
+          "min": 0.0,
+          "max": 0.2437
+        },
+        "reduction": {
+          "count": 245,
+          "mean": -0.0001,
+          "median": 0.0,
+          "min": -0.0168,
+          "max": 0.0084
+        },
+        "improved_count": 8,
+        "not_improved_count": 237
+      }
+    }
+  },
+  "failure_summary": {
+    "failed_clip_count": 7,
+    "failed_clips": [
+      {
+        "sequence_id": "011_banana_above_040",
+        "object_name": "011_banana",
+        "first_failure_stage": "prepare_hand_scene",
+        "failure_note": "CalledProcessError: Command '['python', './perception/datasets/generated_video/generated_video_pipeline.py', 'prepare_hand_scene', '--clip_dir', './gen_dataset/gen_datas/011_banana_above_040', '--output_dir', 'runs/generated_video_batch/full_batch_252_remote_20260422_r16b/clips/011_banana_above_040/hand_scene', '--hand_side', 'right', '--anchor_frames', '0,20,40,60,80,100,120,149', '--bbox_expand', '1.15']' returned non-zero exit status 1."
+      },
+      {
+        "sequence_id": "011_banana_above_054",
+        "object_name": "011_banana",
+        "first_failure_stage": "prepare_hand_scene",
+        "failure_note": "CalledProcessError: Command '['python', './perception/datasets/generated_video/generated_video_pipeline.py', 'prepare_hand_scene', '--clip_dir', './gen_dataset/gen_datas/011_banana_above_054', '--output_dir', 'runs/generated_video_batch/full_batch_252_remote_20260422_r16b/clips/011_banana_above_054/hand_scene', '--hand_side', 'right', '--anchor_frames', '0,20,40,60,80,100,120,149', '--bbox_expand', '1.15']' returned non-zero exit status 1."
+      },
+      {
+        "sequence_id": "035_power_drill_above_016",
+        "object_name": "035_power_drill",
+        "first_failure_stage": "export_hand_sequence",
+        "failure_note": "CalledProcessError: Command '['python', './perception/datasets/generated_video/generated_video_pipeline.py', 'export_hand_sequence', '--scene_dir', 'runs/generated_video_batch/full_batch_252_remote_20260422_r16b/clips/035_power_drill_above_016/hand_scene', '--output_file', 'runs/generated_video_batch/full_batch_252_remote_20260422_r16b/clips/035_power_drill_above_016/artifacts/hand_sequence.npz']' returned non-zero exit status 1."
+      },
+      {
+        "sequence_id": "035_power_drill_above_017",
+        "object_name": "035_power_drill",
+        "first_failure_stage": "export_hand_sequence",
+        "failure_note": "CalledProcessError: Command '['python', './perception/datasets/generated_video/generated_video_pipeline.py', 'export_hand_sequence', '--scene_dir', 'runs/generated_video_batch/full_batch_252_remote_20260422_r16b/clips/035_power_drill_above_017/hand_scene', '--output_file', 'runs/generated_video_batch/full_batch_252_remote_20260422_r16b/clips/035_power_drill_above_017/artifacts/hand_sequence.npz']' returned non-zero exit status 1."
+      },
+      {
+        "sequence_id": "035_power_drill_above_018",
+        "object_name": "035_power_drill",
+        "first_failure_stage": "export_hand_sequence",
+        "failure_note": "CalledProcessError: Command '['python', './perception/datasets/generated_video/generated_video_pipeline.py', 'export_hand_sequence', '--scene_dir', 'runs/generated_video_batch/full_batch_252_remote_20260422_r16b/clips/035_power_drill_above_018/hand_scene', '--output_file', 'runs/generated_video_batch/full_batch_252_remote_20260422_r16b/clips/035_power_drill_above_018/artifacts/hand_sequence.npz']' returned non-zero exit status 1."
+      },
+      {
+        "sequence_id": "035_power_drill_above_019",
+        "object_name": "035_power_drill",
+        "first_failure_stage": "export_hand_sequence",
+        "failure_note": "CalledProcessError: Command '['python', './perception/datasets/generated_video/generated_video_pipeline.py', 'export_hand_sequence', '--scene_dir', 'runs/generated_video_batch/full_batch_252_remote_20260422_r16b/clips/035_power_drill_above_019/hand_scene', '--output_file', 'runs/generated_video_batch/full_batch_252_remote_20260422_r16b/clips/035_power_drill_above_019/artifacts/hand_sequence.npz']' returned non-zero exit status 1."
+      },
+      {
+        "sequence_id": "035_power_drill_above_020",
+        "object_name": "035_power_drill",
+        "first_failure_stage": "export_hand_sequence",
+        "failure_note": "CalledProcessError: Command '['python', './perception/datasets/generated_video/generated_video_pipeline.py', 'export_hand_sequence', '--scene_dir', 'runs/generated_video_batch/full_batch_252_remote_20260422_r16b/clips/035_power_drill_above_020/hand_scene', '--output_file', 'runs/generated_video_batch/full_batch_252_remote_20260422_r16b/clips/035_power_drill_above_020/artifacts/hand_sequence.npz']' returned non-zero exit status 1."
+      }
+    ]
+  },
+  "top_cases": {
+    "stable_by_min_distance_reduction": [
+      {
+        "sequence_id": "003_cracker_box_above_011",
+        "object_name": "003_cracker_box",
+        "valid_frame_ratio": 1.0,
+        "hand_object_min_distance_mm_reduction": 37.4917,
+        "jk_hand_mm_reduction": 0.761,
+        "jk_object_mm_reduction": -0.2846,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "005_tomato_soup_can_above_024",
+        "object_name": "005_tomato_soup_can",
+        "valid_frame_ratio": 1.0,
+        "hand_object_min_distance_mm_reduction": 33.4337,
+        "jk_hand_mm_reduction": -13.2376,
+        "jk_object_mm_reduction": -0.0332,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "003_cracker_box_above_010",
+        "object_name": "003_cracker_box",
+        "valid_frame_ratio": 1.0,
+        "hand_object_min_distance_mm_reduction": 30.4415,
+        "jk_hand_mm_reduction": -15.2625,
+        "jk_object_mm_reduction": -0.09,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "003_cracker_box_above_008",
+        "object_name": "003_cracker_box",
+        "valid_frame_ratio": 1.0,
+        "hand_object_min_distance_mm_reduction": 27.0529,
+        "jk_hand_mm_reduction": 3.4571,
+        "jk_object_mm_reduction": -0.054,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "005_tomato_soup_can_above_026",
+        "object_name": "005_tomato_soup_can",
+        "valid_frame_ratio": 1.0,
+        "hand_object_min_distance_mm_reduction": 26.7878,
+        "jk_hand_mm_reduction": -5.6272,
+        "jk_object_mm_reduction": -0.0626,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "005_tomato_soup_can_above_043",
+        "object_name": "005_tomato_soup_can",
+        "valid_frame_ratio": 1.0,
+        "hand_object_min_distance_mm_reduction": 24.6554,
+        "jk_hand_mm_reduction": 5.8694,
+        "jk_object_mm_reduction": -0.0418,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "005_tomato_soup_can_above_039",
+        "object_name": "005_tomato_soup_can",
+        "valid_frame_ratio": 1.0,
+        "hand_object_min_distance_mm_reduction": 23.988,
+        "jk_hand_mm_reduction": -13.7305,
+        "jk_object_mm_reduction": -0.1311,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "003_cracker_box_above_023",
+        "object_name": "003_cracker_box",
+        "valid_frame_ratio": 1.0,
+        "hand_object_min_distance_mm_reduction": 22.1143,
+        "jk_hand_mm_reduction": -11.4278,
+        "jk_object_mm_reduction": -0.0325,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "009_gelatin_box_above_001",
+        "object_name": "009_gelatin_box",
+        "valid_frame_ratio": 1.0,
+        "hand_object_min_distance_mm_reduction": 20.8322,
+        "jk_hand_mm_reduction": -9.7423,
+        "jk_object_mm_reduction": -0.1552,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "008_pudding_box_above_015",
+        "object_name": "008_pudding_box",
+        "valid_frame_ratio": 1.0,
+        "hand_object_min_distance_mm_reduction": 20.5682,
+        "jk_hand_mm_reduction": 4.0758,
+        "jk_object_mm_reduction": -0.07,
+        "pose_jump_ratio_reduction": 0.0
+      }
+    ],
+    "stable_by_hand_jerk_reduction": [
+      {
+        "sequence_id": "005_tomato_soup_can_above_035",
+        "object_name": "005_tomato_soup_can",
+        "valid_frame_ratio": 1.0,
+        "jk_hand_mm_reduction": 30.4995,
+        "hand_object_min_distance_mm_reduction": 3.19,
+        "jk_object_mm_reduction": -0.1893,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "008_pudding_box_above_001",
+        "object_name": "008_pudding_box",
+        "valid_frame_ratio": 1.0,
+        "jk_hand_mm_reduction": 22.9732,
+        "hand_object_min_distance_mm_reduction": 8.0003,
+        "jk_object_mm_reduction": -0.0537,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "008_pudding_box_above_003",
+        "object_name": "008_pudding_box",
+        "valid_frame_ratio": 1.0,
+        "jk_hand_mm_reduction": 22.9732,
+        "hand_object_min_distance_mm_reduction": 8.0003,
+        "jk_object_mm_reduction": -0.0537,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "008_pudding_box_above_032",
+        "object_name": "008_pudding_box",
+        "valid_frame_ratio": 1.0,
+        "jk_hand_mm_reduction": 21.9378,
+        "hand_object_min_distance_mm_reduction": -0.1145,
+        "jk_object_mm_reduction": -0.1108,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "005_tomato_soup_can_above_028",
+        "object_name": "005_tomato_soup_can",
+        "valid_frame_ratio": 1.0,
+        "jk_hand_mm_reduction": 19.3746,
+        "hand_object_min_distance_mm_reduction": 5.1959,
+        "jk_object_mm_reduction": -0.071,
+        "pose_jump_ratio_reduction": -0.008403
+      },
+      {
+        "sequence_id": "005_tomato_soup_can_above_045",
+        "object_name": "005_tomato_soup_can",
+        "valid_frame_ratio": 1.0,
+        "jk_hand_mm_reduction": 19.2928,
+        "hand_object_min_distance_mm_reduction": 18.8978,
+        "jk_object_mm_reduction": -0.1049,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "005_tomato_soup_can_above_010",
+        "object_name": "005_tomato_soup_can",
+        "valid_frame_ratio": 1.0,
+        "jk_hand_mm_reduction": 18.6095,
+        "hand_object_min_distance_mm_reduction": 17.0692,
+        "jk_object_mm_reduction": -0.0771,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "003_cracker_box_above_032",
+        "object_name": "003_cracker_box",
+        "valid_frame_ratio": 1.0,
+        "jk_hand_mm_reduction": 18.239,
+        "hand_object_min_distance_mm_reduction": -5.7202,
+        "jk_object_mm_reduction": -0.0812,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "005_tomato_soup_can_above_042",
+        "object_name": "005_tomato_soup_can",
+        "valid_frame_ratio": 1.0,
+        "jk_hand_mm_reduction": 17.7051,
+        "hand_object_min_distance_mm_reduction": 14.6577,
+        "jk_object_mm_reduction": -0.0204,
+        "pose_jump_ratio_reduction": 0.0
+      },
+      {
+        "sequence_id": "003_cracker_box_above_037",
+        "object_name": "003_cracker_box",
+        "valid_frame_ratio": 1.0,
+        "jk_hand_mm_reduction": 15.2718,
+        "hand_object_min_distance_mm_reduction": 1.5942,
+        "jk_object_mm_reduction": -0.0084,
+        "pose_jump_ratio_reduction": 0.0
+      }
+    ]
+  }
+}

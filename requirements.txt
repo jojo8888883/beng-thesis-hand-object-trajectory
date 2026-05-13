@@ -1,0 +1,24 @@
+# Core numerical / training stack.
+numpy>=1.23
+scipy>=1.10
+torch>=2.0
+
+# Data processing and visualization utilities.
+opencv-python>=4.8
+Pillow>=9.5
+matplotlib>=3.7
+PyYAML>=6.0
+tqdm>=4.66
+trimesh>=4.0
+
+# Optional visualization helpers used by some scripts.
+open3d>=0.18
+fpsample>=0.3
+
+# Required by PIOM model / geometry code, but install separately to match
+# the local CUDA and PyTorch versions:
+#   PyTorch3D: https://github.com/facebookresearch/pytorch3d
+#
+# External project dependencies are intentionally not vendored here:
+#   HaMeR, FoundationPose, DepthAnything, SAM6D, MANO, DexYCB/YCB assets.
+# See README.md and PAPER_REPRO_INDEX.md for artifact placement notes.

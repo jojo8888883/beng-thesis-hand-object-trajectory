@@ -1,0 +1,8 @@
+sequence_id,object_name,first_failure_stage,failure_note
+011_banana_above_040,011_banana,prepare_hand_scene,prepare_hand_scene failed during full-batch execution; full runtime logs are external.
+011_banana_above_054,011_banana,prepare_hand_scene,prepare_hand_scene failed during full-batch execution; full runtime logs are external.
+035_power_drill_above_016,035_power_drill,export_hand_sequence,export_hand_sequence failed during full-batch execution; full runtime logs are external.
+035_power_drill_above_017,035_power_drill,export_hand_sequence,export_hand_sequence failed during full-batch execution; full runtime logs are external.
+035_power_drill_above_018,035_power_drill,export_hand_sequence,export_hand_sequence failed during full-batch execution; full runtime logs are external.
+035_power_drill_above_019,035_power_drill,export_hand_sequence,export_hand_sequence failed during full-batch execution; full runtime logs are external.
+035_power_drill_above_020,035_power_drill,export_hand_sequence,export_hand_sequence failed during full-batch execution; full runtime logs are external.

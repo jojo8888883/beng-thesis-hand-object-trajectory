@@ -1,0 +1,67 @@
+# Python cache / build
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+._*
+**/._*
+
+# Logs / caches / temporary outputs
+*.log
+*.tmp
+*.temp
+.cache/
+.tmp/
+tmp/
+runs/
+outputs/
+experiments/
+inference_results/
+wandb/
+
+# Model weights / checkpoints
+*.ckpt
+*.pth
+*.pt
+*.safetensors
+*.onnx
+
+# Large data / serialized arrays
+*.npy
+*.npz
+*.pkl
+*.pickle
+_DATA/
+assets/
+data/
+
+# External generated-video and third-party payloads
+gen_dataset/
+third-party/
+
+# Raw media and mesh payloads
+*.mp4
+*.mov
+*.avi
+*.png
+*.jpg
+*.jpeg
+*.obj
+*.mtl
+
+# Keep committed thesis figures despite image guardrails.
+!thesis_figures/
+!thesis_figures/**

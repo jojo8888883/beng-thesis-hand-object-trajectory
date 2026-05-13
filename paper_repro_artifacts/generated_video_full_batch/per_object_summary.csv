@@ -1,0 +1,7 @@
+object_name,requested_count,successful_count,success_rate,valid_frame_ratio_mean,valid_frame_ratio_median,valid_frame_ratio_eq_1_0_count,valid_frame_ratio_ge_0_9_count,hand_object_min_distance_mm_before_mean,hand_object_min_distance_mm_after_mean,hand_object_min_distance_mm_reduction_mean,hand_object_min_distance_mm_improved_count,jk_hand_mm_before_mean,jk_hand_mm_after_mean,jk_hand_mm_reduction_mean,jk_hand_mm_improved_count,jk_object_mm_before_mean,jk_object_mm_after_mean,jk_object_mm_reduction_mean,jk_object_mm_improved_count,pose_jump_ratio_before_mean,pose_jump_ratio_after_mean,pose_jump_ratio_reduction_mean,pose_jump_ratio_improved_count
+003_cracker_box,51,51,1.0,0.9652,1.0,44,44,196.2812,188.7334,7.5478,41,1050.7049,1054.6609,-3.956,19,10.6319,10.7365,-0.1046,0,0.0339,0.0341,-0.0002,1
+005_tomato_soup_can,49,49,1.0,0.9228,1.0,43,43,1771.0626,1758.1138,12.9488,47,25656.1827,25655.9634,0.2193,25,8.6234,8.7178,-0.0944,1,0.0139,0.0139,0.0,2
+008_pudding_box,47,47,1.0,0.9897,1.0,45,45,215.9027,209.5209,6.3818,36,1282.983,1283.1356,-0.1526,24,5.3162,5.4224,-0.1062,0,0.0068,0.0068,0.0,0
+009_gelatin_box,21,21,1.0,0.9615,1.0,18,18,1449.8503,1439.3977,10.4526,20,14998.7899,15004.4662,-5.6763,8,3.0165,3.1731,-0.1566,0,0.0016,0.0016,0.0,0
+011_banana,64,62,0.9688,0.7351,0.8333,19,19,397.1004,391.3205,5.7799,48,1999.2764,2001.4213,-2.1449,27,9.0462,9.1342,-0.088,4,0.0488,0.0491,-0.0003,4
+035_power_drill,20,15,0.75,0.8572,1.0,10,10,353.3679,345.0861,8.2818,15,4978.1576,4993.257,-15.0994,2,10.9495,11.007,-0.0575,1,0.037,0.0364,0.0006,1

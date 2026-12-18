@@ -1,6 +1,6 @@
 # Scripts Entrypoints
 
-Last updated: 2026-05-13
+Last updated: 2026-12-19
 
 This file groups the public scripts that are useful for reproducing, visualizing, or inspecting the thesis work.
 
@@ -21,12 +21,3 @@ This file groups the public scripts that are useful for reproducing, visualizing
 - `scripts/figures/make_fig4_2_piom_training_stages.py`: two-stage training flow.
 - `scripts/figures/make_fig4_3_keyframe_comparison.py`: DexYCB keyframe comparison.
 - `scripts/figures/make_piom_run_comparison_figure.py`: PIOM run comparison figure.
-
-## Visualization Scripts
-
-- `scripts/visualize/hoipt_visualization.py`
-- `scripts/visualize/perturb_visualization.py`
-- `scripts/visualize/prediction_visualizer.py`
-- `scripts/visualize/single_sample_visualizer.py`
-- `scripts/visualize/test_hoipt_pipeline.py`
-- `scripts/visualize/visualize_point_clouds_open3d.py`

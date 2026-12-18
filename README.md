@@ -97,9 +97,7 @@ python piom/tools/run_batch_sequence_inference.py --help
 ```
 
 These commands check the command-line interfaces without loading datasets or
-checkpoints. The legacy helpers in `scripts/visualize/` depend on modules
-from the earlier HOIRN project (`configs`, `hoir_net`, and `data_preprocess`)
-that are outside this release. The PIOM entrypoints above do not import them.
+checkpoints.
 
 Then inspect the reproduction map:
 

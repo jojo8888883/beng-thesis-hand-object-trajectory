@@ -11,10 +11,6 @@ PyYAML>=6.0
 tqdm>=4.66
 trimesh>=4.0
 
-# Optional visualization helpers used by some scripts.
-open3d>=0.18
-fpsample>=0.3
-
 # Required by PIOM model / geometry code, but install separately to match
 # the local CUDA and PyTorch versions:
 #   PyTorch3D: https://github.com/facebookresearch/pytorch3d

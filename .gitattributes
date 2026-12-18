@@ -1,0 +1,2 @@
+# Thesis figures must keep their exact binary contents across platforms.
+*.png binary

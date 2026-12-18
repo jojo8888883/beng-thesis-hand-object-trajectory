@@ -81,6 +81,26 @@ Install the lightweight Python requirements:
 pip install -r requirements.txt
 ```
 
+Install [PyTorch3D](https://github.com/facebookresearch/pytorch3d/blob/main/INSTALL.md) separately
+for your PyTorch build. Run the following from the repository root in the same
+Python environment. Setting `PYTHONPATH` lets scripts and their subprocesses
+import the local `piom` package.
+
+```bash
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
+python piom/data/build_dexycb_gt_sequences.py --help
+python piom/data/build_dexycb_training_manifests.py --help
+python piom/training/train_piom_two_stage.py --help
+python piom/eval/evaluate_piom.py --help
+python piom/tools/run_single_sequence_inference.py infer --help
+python piom/tools/run_batch_sequence_inference.py --help
+```
+
+These commands check the command-line interfaces without loading datasets or
+checkpoints. The legacy helpers in `scripts/visualize/` depend on modules
+from the earlier HOIRN project (`configs`, `hoir_net`, and `data_preprocess`)
+that are outside this release. The PIOM entrypoints above do not import them.
+
 Then inspect the reproduction map:
 
 ```text

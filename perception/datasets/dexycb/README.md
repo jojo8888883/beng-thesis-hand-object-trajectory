@@ -1,6 +1,54 @@
 # DexYCB dataset adapters
 
-本目录保存 DexYCB 进入当前论文主线所需的第一方代码。
+[输入约定](../../README.md) · [外部依赖](../../../PAPER_REPRO_INDEX.md#external-files) · [生成训练清单](../../../PAPER_REPRO_INDEX.md#rebuild-dexycb)
+
+## 单次导出一条相机视角
+
+下面以历史记录中的一个视角说明顺序，要求已准备原始数据、标定、模型和感知环境。
+在仓库根目录执行，选用新的输出目录或检查已有输出，避免覆盖旧结果。先导出参考数据、准备两个场景：
+
+```bash
+DX=perception/datasets/dexycb
+SEQ=20200709-subject-01/20200709_141754
+CAM=836212060125
+ID=20200709-subject-01__20200709_141754__836212060125
+DERIVED="$PWD/_DATA/paper_repro/dexycb/derived"
+HS="$DERIVED/hamer_scenes/$ID"
+FP="$DERIVED/foundationpose_scenes/$ID"
+python "$DX/export_dexycb_sequence_to_package.py" --sequence_name "$SEQ" --camera_serial "$CAM"
+python "$DX/prepare_hamer_hand_scene.py" --sequence_name "$SEQ" --camera_serial "$CAM"
+python "$DX/prepare_foundationpose_scene.py" --sequence_name "$SEQ" --camera_serial "$CAM"
+```
+
+手部推理需要能导入 HaMeR 的环境，物体推理需要 FoundationPose 的 GPU 容器。
+先用 `--dry_run` 查看容器参数和挂载，确认环境和镜像后才执行带 `--run` 的命令。
+
+```bash
+HAMER="$PWD/third-party/handobj_pose/hands/external/hamer_depth"
+PYTHONPATH="$HAMER:$PWD" python perception/runners/hamer_bbox_side_runner.py \
+  --img_folder "$HS/rgb" --bbox_json "$HS/bbox.json" --side_json "$HS/side.json" \
+  --out_folder "$HS/hamer_raw_output" --checkpoint "$HAMER/_DATA/hamer_ckpts/checkpoints/hamer.ckpt"
+python perception/runners/run_foundationpose_docker.py --scene_dir "$FP" --dry_run
+```
+
+确认后运行物体估计，再导出、对齐和校验：
+
+```bash
+python perception/runners/run_foundationpose_docker.py --scene_dir "$FP" --run
+python "$DX/export_foundationpose_object_sequence.py" --scene_dir "$FP"
+python "$DX/export_hamer_hand_sequence.py" --scene_dir "$HS"
+python "$DX/refine_hamer_hand_sequence_with_depth.py" --sequence_id "$ID"
+python "$DX/export_dexycb_parsed_sequence_to_package.py" --sequence_id "$ID"
+python perception/validation/validate_piom_package.py \
+  --package_dir "$DERIVED/perception_packages_parsed/$ID" --strict-shape
+```
+
+单个视角用于检查文件和字段，不构成可训练且可评估的完整划分。
+批量脚本 `batch_export_dexycb_parsed_packages.py` 会把 `--hamer_python` 解析为文件路径，
+并在 HaMeR 目录下执行部分导出步骤。直接沿用相对路径可能找不到解释器、标定或原始数据。
+上面的分步调用让导出和精配准都在仓库根目录执行。
+
+## 工具索引
 
 当前正式脚本：
 - `fetch_dexycb_assets.py`：从 DexYCB 官方 Google Drive 下载并解压最小必需资产到本地规范目录
@@ -37,16 +85,17 @@
 12. 用 `export_dexycb_parsed_sequence_to_package.py` 把 refined hand trajectory 与 object trajectory 合并成正式 package
 13. 若要批量推进同一 subject，可用 `batch_export_dexycb_parsed_packages.py`
 
-当前 parsed-side fidelity 判断：
+## 早期局部验证记录
+
+以下数字只描述当时的局部试跑，不能作为第四章主实验的样本量或精度。
 - 当前 DexYCB parsed-side 已经具备 `HaMeR + FoundationPose -> parsed package` 的正式链路
 - 但它还不是完整论文同款的 `DAV + HaMeR(+depth refine) + FoundationPose`
 - DexYCB hand parsed-side 的 `depth-aware rigid refine` 现已落地：
   - 单条真实序列 `20200709-subject-01__20200709_141754__836212060125` 上，`63` 个 valid hand 帧里有 `13` 帧应用了 rigid refine
   - 平均最近邻误差从 `10.36mm` 降到 `6.89mm`
   - `subject-01 / first-camera / 前 100 条序列` 已整批刷新为 refined parsed-side，结果 `100 exported / 0 failed`
-- 当前 next step 已更新为：用 refined parsed-side 继续观察 PIOM fine-tune / two-stage residual 的影响，再决定 DexYCB parsed-side 是否需要显式 DAV
 
-当前已验证：
+当时记录的序列检查：
 - `20200709-subject-01__20200709_141754__836212060125`
   - FoundationPose object trajectory：`72/72` valid frames
   - HaMeR hand trajectory：`63/72` valid frames

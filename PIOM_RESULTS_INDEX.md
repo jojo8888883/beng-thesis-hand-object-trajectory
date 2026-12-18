@@ -1,12 +1,20 @@
-# PIOM Results Index
+# DexYCB results and metric definitions
 
-Last updated: 2026-04-17
+[Project](README.md) · [中文](README.zh-CN.md) · [Model](piom/README.md) · [Reproduction](PAPER_REPRO_INDEX.md)
 
-This file locks the role, boundary, and headline numbers of the current `PIOM` result lines.
+These are the thesis results recorded on 2026-04-17. `r16` through `r19` are
+experiment IDs, not model classes, parameter counts or epoch numbers. The suffix
+`b` identifies a repeat of the same setup. All four metric columns below are in
+**millimeters**, lower is better. Compare within a table, not across tables.
 
 ## Result Lines
 
-### Old mixed-semantics line
+### Stored joint labels (mixed conventions)
+
+The stored hand joints do not consistently agree with joints reconstructed
+from the stored hand parameters. Both the train and test sets contain
+disagreements. "Mixed" refers to this mismatch, not to mixing generated
+and real video in the training set.
 
 | Run | Role | Baseline semantics | MPJPE | ADD-S | FD hand | FD object |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -15,40 +23,57 @@ This file locks the role, boundary, and headline numbers of the current `PIOM` r
 | r16b | old-line stable best replicate | mixed-semantics | 168.53 | 62.82 | 4034.08 | 175.58 |
 | r18 | old-line negative validation | mixed-semantics | 174.07 | 62.73 | 4074.49 | 175.47 |
 
-Interpretation:
-- `r16 / r16b` are the stable best runs on the old line.
-- `r18` is not a better main result; it is the validation showing that `clean-train` filtering alone does not recover the hand-side result.
+**Does removing inconsistent training labels help?** In the
+[r18 audit](PIOM_FIG4_R18_R19_AUDIT_20260416.md), joint error fell from 80.35 to
+78.55 mm on the more consistent test subset but rose from 261.80 to 271.86 mm
+on the other subset. The full-test mean rose by 4.06 mm. The two unfiltered
+runs, r16 and r16b, had similar outcomes. Two runs do not establish significance.
 
-### MANO-aligned line
+### MANO-reconstructed references
+
+The [aligned builder](piom/data/refresh_dexycb_training_state_manoaligned.py)
+requests `mano_reconstructed` for both reference and parsed sequences. This
+changes the evaluation target. The experiment keeps the r16 training setup.
 
 | Run | Role | Baseline semantics | MPJPE | ADD-S | FD hand | FD object |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | baseline | `r19` line baseline | MANO-aligned | 151.62 | 63.81 | 4036.08 | 177.04 |
 | r19 | MANO-aligned validation run | MANO-aligned | 151.29 | 62.68 | 4045.05 | 175.37 |
 
-Interpretation:
-- `r19` reuses the `r16` training contract.
-- The change is the hand target semantic convention, not the training contract.
+Within r19, MPJPE fell by 0.33 mm and ADD-S by 1.13 mm, but hand FD
+**increased** by 8.97 mm. The [keyframes](thesis_figures/final/topick/fig4_3__keyframe_comparison__formal.png)
+show local changes and are not evidence of large visual convergence.
 
-## Comparison Boundary
+## How to read the numbers
 
-- `r16 / r16b / r18` and `r19` are not on the same hand target semantic line.
-- Do not compare `r19` baseline against the old mixed-semantics baseline as an absolute-value result.
-- Safe comparisons:
-  - `baseline -> r16`
-  - `baseline -> r16b`
-  - `baseline -> r18`
-  - `r19-line baseline -> r19`
-- Unsafe comparison:
-  - `r19` absolute baseline vs `r16 / r16b / r18` absolute baseline
+| Column | What the [evaluator](piom/eval/evaluate_piom.py) measures |
+| :--- | :--- |
+| MPJPE | Euclidean distance between corresponding hand joints in camera space, averaged over joints and valid frames. 170.01 mm is approximately 17 cm, **not** a percentage or an angle. |
+| ADD-S | For every transformed object point, distance to the nearest reference point in the same frame, then averaged. Rotation and translation both affect the points; it is not center displacement. |
+| FD hand | Discrete Fréchet distance between ordered paths of **all joint coordinates concatenated** per frame. The scale differs from a mean error per joint. |
+| FD object | Discrete Fréchet distance between the paths of the object translations. This column does not measure rotation. |
 
-## Current Thesis Use
+`evaluate_sample` uses separate target hand/object validity masks. It converts
+distances from meters to millimeters and emits zero for a modality with no
+valid target frames. `aggregate_metrics` averages sequence scores equally.
+The auxiliary JK diagnostic is an unnormalized third finite difference of
+coordinates in mm, **not degrees** or a physical jerk in mm/s³. This definition
+takes precedence over the historical JK label in the run-comparison figure.
 
-- Old mixed-semantics line:
-  - use in the main result and old-line validation sections
-- `r19` MANO-aligned line:
-  - use in the dedicated `r19` subsection
-  - use the `r19` qualitative figure only as a weak joints-level refinement figure
+**Evaluation caveat.** In `build_prediction_batch`, the no-checkpoint baseline
+reconstructs hand joints with `input_mano_shape`; the checkpoint path uses
+`target_mano_shape`. The reported deltas compare those complete paths and
+do not isolate the contribution of residual prediction. In contrast, the
+[generated-video input builder](piom/tools/run_single_sequence_inference.py)
+uses the parsed hand shape and has no labeled target.
+
+## Evidence
+
+The two tables above are the published snapshot, not a rerun. The
+[April experiment notes](PIOM_STAGE_CLOSEOUT_20260416.md) and
+[consistency audit](PIOM_FIG4_R18_R19_AUDIT_20260416.md) give historical context.
+Their references to non-bundled logs and intermediate files are not download links.
+The following run directories and their checkpoints are external.
 
 ## Source Run Directories
 

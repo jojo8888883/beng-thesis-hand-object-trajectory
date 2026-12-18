@@ -1,110 +1,55 @@
-# BEng Thesis: Hand-Object Trajectory Parsing and Optimization
+# Hand–Object Trajectories from Video
 
-This repository contains first-party code and lightweight artifacts for a BEng thesis project on generated-video based dexterous hand-object trajectory parsing and PIOM trajectory optimization.
+**B.Eng. thesis · Robotics** &nbsp; / &nbsp; [中文](README.zh-CN.md) · [Reproduce](PAPER_REPRO_INDEX.md) · [Model](piom/README.md) · [Results](PIOM_RESULTS_INDEX.md) · [Code map](REPO_ENTRYPOINTS_INDEX.md)
 
-The repository is intentionally lightweight. It includes reproducible entrypoints, model/training code, generated-video batch summaries, and thesis figures. Large datasets, model weights, generated videos, third-party runtime payloads, and full experiment caches are external artifacts and are not committed to Git.
+A hand closes around a box in a video. Do the reconstructed fingers actually approach the box in 3D? This project puts both estimates in one camera frame, learns corrections across time and checks what changed. The output is a **3D hand and object trajectory**, not a robot command.
 
-## What This Repository Covers
+[![Frame 27 of a generated pudding-box clip, next to the parsed and PIOM-refined 3D views](docs/preview.png)](thesis_figures/final/topick/fig4_6__genvideo_rgb_parsed_optimized_2case__candidate.png)
 
-- DexYCB GT-based PIOM data construction, training, and evaluation for the main quantitative result line.
-- Generated-video parsing to PIOM inference to no-GT proxy evaluation for the supplementary result line.
-- Thesis figure scripts and compact final figure assets used to document the pipeline and results.
+*Pudding box, frame 27.* Orange shows hand joints, blue the object surface. The 3D panels share a view; they are not overlays on the video. Click for both examples and all eight frames.
 
-The generated-video line is supplementary validation. It is not treated as a supervised fine-tuning dataset and does not replace the DexYCB GT-based result contract.
+## Explore the results without a GPU
 
-## Repository Map
-
-- `piom/`: PIOM model, geometry reconstruction, losses, training, evaluation, and inference tools.
-- `perception/`: DexYCB and generated-video adapters, HaMeR/FoundationPose runners, exporters, and validators.
-- `scripts/ops/generated_video/`: generated-video smoke, batch, and summary entrypoints.
-- `scripts/figures/`: figure and qualitative visualization scripts.
-- `thesis_figures/final/`: compact thesis figure packet.
-- `paper_repro_artifacts/generated_video_full_batch/`: small generated-video full-batch CSV/JSON/Markdown summaries.
-
-See `PAPER_REPRO_INDEX.md`, `REPO_ENTRYPOINTS_INDEX.md`, and `scripts/ENTRYPOINTS.md` for the reproducibility map.
-
-## External Artifacts
-
-Full reproduction requires placing external artifacts under the documented local layout or passing explicit path arguments:
-
-- DexYCB raw data and derived PIOM data under `_DATA/paper_repro/dexycb/`.
-- PIOM checkpoints such as `finetune_last.pt`.
-- Generated-video clips under `gen_dataset/gen_datas/`.
-- Generated-video runtime outputs under `runs/generated_video_batch/`.
-- MANO assets, HaMeR checkpoints, FoundationPose weights, Docker/runtime assets, and third-party project checkouts.
-
-These files are intentionally excluded from Git to keep the public repository small and inspectable.
-
-## Main Entrypoints
-
-DexYCB PIOM data and training:
-
-```text
-piom/data/build_dexycb_gt_sequences.py
-piom/data/build_dexycb_parsed_sequences.py
-piom/data/build_dexycb_perturbed_sequences.py
-piom/data/build_dexycb_training_manifests.py
-piom/training/train_piom_two_stage.py
-piom/eval/evaluate_piom.py
-```
-
-Generated-video supplementary line:
-
-```text
-perception/datasets/generated_video/generated_video_pipeline.py
-scripts/ops/generated_video/run_generated_video_smoke_test.py
-scripts/ops/generated_video/run_generated_video_batch.py
-scripts/ops/generated_video/summarize_generated_video_batch.py
-piom/tools/run_single_sequence_inference.py
-piom/tools/run_batch_sequence_inference.py
-```
-
-Lightweight generated-video result summaries:
-
-```text
-paper_repro_artifacts/generated_video_full_batch/
-```
-
-## Result Boundary
-
-- `r16` and `r16b`: stable old mixed-semantics result line.
-- `r18`: clean-train negative validation in the old line.
-- `r19`: MANO-aligned result line.
-
-Do not compare the r19 absolute baseline directly against the old mixed-semantics baseline. Use line-internal comparisons only.
-
-## Quick Start
-
-Install the lightweight Python requirements:
+From the repository root, with Python 3.10+ and no third-party packages:
 
 ```bash
-pip install -r requirements.txt
+python3 scripts/report.py
 ```
 
-Install [PyTorch3D](https://github.com/facebookresearch/pytorch3d/blob/main/INSTALL.md) separately
-for your PyTorch build. Run the following from the repository root in the same
-Python environment. Setting `PYTHONPATH` lets scripts and their subprocesses
-import the local `piom` package.
+Open **`runs/report.html`** locally. Step through the two clips, switch between the two DexYCB evaluations and search all **252** requests, including the seven failures. The [viewer](scripts/report.py) works offline. It checks the published tables and images; it does not run a model. Use `python3 scripts/report.py --check` to verify the files without writing HTML.
 
-```bash
-export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
-python piom/data/build_dexycb_gt_sequences.py --help
-python piom/data/build_dexycb_training_manifests.py --help
-python piom/training/train_piom_two_stage.py --help
-python piom/eval/evaluate_piom.py --help
-python piom/tools/run_single_sequence_inference.py infer --help
-python piom/tools/run_batch_sequence_inference.py --help
-```
+**Want to run the network itself?** With [PyTorch and PyTorch3D installed](PAPER_REPRO_INDEX.md#trace-the-model), `python -m scripts.inspect_forward` traces two synthetic clips through PIOM on CPU. No weights or raw footage are needed for this shape check.
 
-These commands check the command-line interfaces without loading datasets or
-checkpoints.
+## What the thesis tested
 
-Then inspect the reproduction map:
+**Does refinement reduce error on labeled video?** On the [DexYCB test split](PIOM_RESULTS_INDEX.md), the answer depends on the metric. Each row below compares a run with its **own** parsed baseline. All distances are in millimeters; lower is better.
 
-```text
-PAPER_REPRO_INDEX.md
-REPO_ENTRYPOINTS_INDEX.md
-scripts/ENTRYPOINTS.md
-```
+| Hand reference | Run | Mean joint error (MPJPE) | Object surface error (ADD-S) |
+| :--- | :--- | ---: | ---: |
+| Stored labels, mixed conventions | r16 | 170.01 → 168.38 | 63.81 → 62.64 |
+| Same setup, repeat | r16b | 170.01 → 168.53 | 63.81 → 62.82 |
+| Same test set, filtered training set | r18 | 170.01 → **174.07** | 63.81 → 62.73 |
+| Reconstructed MANO references | r19 | 151.62 → 151.29 | 63.81 → 62.68 |
 
-Full execution requires external artifacts and GPU/runtime dependencies from the original perception projects.
+The changes are modest. Filtering the training set made full-test joint error **worse**. Rebuilding the reference changed the baseline itself, so the difference between 170.01 and 151.62 is **not** a model gain. The [evaluation notes](PIOM_RESULTS_INDEX.md) explain trajectory errors and the hand-shape convention.
+
+**What happens on generated video without labels?** The r16b checkpoint produced outputs for **245 of 252** clips across six objects in **197.0 minutes**. The sampled hand–object gap fell in **207** clips and grew in **37**. One clip had no jointly valid frames. The median paired reduction in the published 245 rows was **7.7052 mm**. Hand jerk did not consistently decrease. A smaller gap does not establish correct contact, and completion is not grasp success.
+
+[Per-clip measurements](paper_repro_artifacts/generated_video_full_batch/per_sequence_metrics.csv) · [By object](paper_repro_artifacts/generated_video_full_batch/per_object_summary.csv) · [Failures](paper_repro_artifacts/generated_video_full_batch/failed_clips.csv) · [Full summary](paper_repro_artifacts/generated_video_full_batch/overall_summary.json)
+
+## How the pieces fit
+
+| Step | Implementation | Output |
+| :--- | :--- | :--- |
+| Parse | [HaMeR and FoundationPose adapters](perception/README.md) | Hand and object poses, geometry and validity masks, matched by frame ID |
+| Learn | [Two-stage supervision](piom/data/dexycb_training_dataset.py) on labeled DexYCB clips | Recover perturbed ground truth, then correct video estimates against the same reference |
+| Refine | [PIOM](piom/models/piom_model.py): shared point encoder, hand–object attention and temporal modeling | Per-frame corrections to wrist, finger and rigid object poses |
+| Evaluate | [Labeled sequences](piom/eval/evaluate_piom.py) or [generated clips](piom/tools/run_single_sequence_inference.py) | Ground-truth errors or, separately, geometric and motion diagnostics |
+
+The [reproduction guide](PAPER_REPRO_INDEX.md) separates inspecting the included results, running a checkpoint and rebuilding the data. Datasets, model weights, MANO assets and third-party runtimes are **not** bundled. The generated clips were used for inference, not supervised fine-tuning. No hardware trials were performed.
+
+## Method credit
+
+This thesis implements the trajectory-processing part of [Gen2Real: Towards Demo-Free Dexterous Manipulation by Harnessing Generated Video](https://arxiv.org/abs/2509.14178) (Kai Ye et al., 2025). PIOM is their model design. The work here is the data integration, implementation, training and evaluation pipeline, including the [hand-label audit](PIOM_FIG4_R18_R19_AUDIT_20260416.md) and the generated-video batch study. It does not reproduce the downstream control system.
+
+[System diagram](thesis_figures/final/topick/图3-1pipeline_01.png) · [Model diagram](thesis_figures/final/topick/图4-1piom.png) · [Training diagram](thesis_figures/final/topick/图4-2两阶段训练.png) · [DexYCB keyframes](thesis_figures/final/topick/fig4_3__keyframe_comparison__formal.png)

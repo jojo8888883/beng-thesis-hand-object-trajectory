@@ -65,6 +65,7 @@ third-party/
 # Keep committed thesis figures despite image guardrails.
 !thesis_figures/
 !thesis_figures/**
+!/docs/preview.png
 
 # Keep only the Python source files in the PIOM data package.
 !/piom/data/

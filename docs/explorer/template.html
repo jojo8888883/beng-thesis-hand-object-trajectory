@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>手物轨迹 | Hand–Object Trajectories</title>
+  <style>{{STYLE}}</style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#cases" lang="en">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+          <path d="M20 21 31 15 38 20 27 27ZM20 21 27 27 27 37 20 31ZM27 27 38 20 38 30 27 37Z" stroke="#2e6898" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M4 28 9 11 20 4 29 7M4 28 14 15 21 13" stroke="#ca5726" stroke-width="2.4"/>
+          <g fill="#ca5726"><circle cx="4" cy="28" r="3.5"/><circle cx="9" cy="11" r="3"/><circle cx="20" cy="4" r="3"/><circle cx="29" cy="7" r="3"/><circle cx="14" cy="15" r="2.6"/><circle cx="21" cy="13" r="2.6"/></g>
+        </svg>
+        Trajectory <em>Atlas</em>
+      </a>
+      <nav><a href="#cases" data-en="Keyframes">关键帧</a><a href="#dex">DexYCB</a><a href="#batch" data-en="Clips">样本库</a></nav>
+      <button type="button" id="language" lang="en">English</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="cases">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">B.Eng. thesis &nbsp; / &nbsp; 3D perception &nbsp; + &nbsp; PIOM</p>
+          <h1 data-en="From video to 3D motion">从视频到手物轨迹</h1>
+          <p class="lede" data-en="Track the hand and object together, then refine their poses over time.">将手和物体对齐到同一坐标系，再用前后帧的信息修正姿态。</p>
+        </div>
+        <div class="switch" id="clips">
+          <button data-en="Pudding box" data-clip="pudding" aria-pressed="true">布丁盒</button>
+          <button data-en="Soup can" data-clip="tomato" aria-pressed="false">番茄汤罐</button>
+        </div>
+      </div>
+      <div class="plate">
+        <div class="film">
+          <figure>
+            <figcaption><span>01</span><strong data-en="Generated RGB">生成视频</strong><small id="frame"></small></figcaption>
+            <div class="viewport" id="rgb" role="img"></div>
+          </figure>
+          <figure>
+            <figcaption><span>02</span><strong data-en="Parsed">解析轨迹</strong></figcaption>
+            <div class="viewport" id="parsed" role="img"></div>
+          </figure>
+          <figure>
+            <figcaption><span>03</span><strong data-en="Refined">优化轨迹</strong><small>PIOM</small></figcaption>
+            <div class="viewport" id="optimized" role="img"></div>
+          </figure>
+        </div>
+        <div class="scrub">
+          <div class="frame-controls">
+            <button id="prev" aria-label="上一帧">&#8592;</button>
+            <div id="frames"></div>
+            <button id="next" aria-label="下一帧">&#8594;</button>
+          </div>
+          <div class="legend"><span data-en="Hand joints">手关节</span><span data-en="Object surface">物体表面</span></div>
+        </div>
+      </div>
+      <div class="caption">
+        <span id="case-id"></span>
+        <span data-en="Mean gap over the clip, not this frame">整段平均间距，非单帧</span>
+        <strong id="case-gap"></strong>
+        <a id="jump" href="#lookup" data-en="Find this record ↓">查看该条记录 ↓</a>
+      </div>
+      <p class="footnote" data-en="Selected frames from the thesis figure. The 3D views are not RGB overlays. A smaller gap alone does not establish contact or a successful grasp.">来自论文对比图的选帧。三维视图不是视频叠图；间距缩小不等于接触正确或抓取成功。</p>
+    </section>
+
+    <section id="dex">
+      <p class="eyebrow">01 &nbsp; / &nbsp; DexYCB &nbsp; · &nbsp; Ground truth</p>
+      <div class="section-heading">
+        <h2 data-en="How much did pose error change?">有标注时，误差变了多少？</h2>
+        <div id="lines" class="switch">
+          <button data-line="mixed" aria-pressed="true" data-en="Stored labels">原始混合标注</button>
+          <button data-line="aligned" aria-pressed="false" data-en="MANO-aligned">MANO 统一标注</button>
+        </div>
+      </div>
+      <p class="lede" data-en="Pretraining restores perturbed trajectories. Fine-tuning corrects estimates from the corresponding DexYCB videos. Both use DexYCB labels.">预训练从人为扰动中恢复轨迹，微调修正对应视频的解析误差。两阶段都用 DexYCB 标注监督。</p>
+      <div id="dex-table"></div>
+      <p id="dex-note" class="note" aria-live="polite"></p>
+      <details><summary data-en="Metrics, units and the two baselines">指标、单位与两条基线</summary>
+        <p data-en="MPJPE averages the distance between corresponding hand joints. ADD-S measures the nearest reference surface sample for each transformed object point. Both are per-sequence means, then averaged over sequences.">MPJPE 衡量对应手关节之间的平均距离。ADD-S 衡量变换后物体点到参考点云最近点的平均距离。均先在序列内统计，再对序列等权平均。</p>
+        <p data-en="Discrete Fréchet distance (FD) compares ordered paths. One hand frame is all joint coordinates together; one object frame is the object translation. A high hand FD is not the average error of one joint.">离散 Fréchet 距离（FD）比较两条有顺序的轨迹。手部用每帧全部关节坐标拼接，物体用平移向量。手部 FD 不是单关节平均误差。</p>
+        <p data-en="The second group rebuilds hand targets with MANO. Compare a row only to the baseline shown with it. The results are read from PIOM_RESULTS_INDEX.md, not computed from weights in this viewer.">第二组用 MANO 重建手部目标。每组只能与本组的解析基线比较。数值来自 PIOM_RESULTS_INDEX.md，本页没有重新运行模型。</p>
+      </details>
+    </section>
+
+    <section id="batch">
+      <p class="eyebrow">02 &nbsp; / &nbsp; Generated video &nbsp; · &nbsp; No ground truth</p>
+      <h2 data-en="Every requested clip">逐条查看生成视频结果</h2>
+      <p class="lede" id="totals"></p>
+      <div class="plot">
+        <div class="chart-heading">
+          <h3 data-en="Change in hand–object gap">手物最小间距变化</h3>
+          <select id="object" aria-label="物体类别"></select>
+        </div>
+        <p class="footnote" data-en="Parsed minus refined, in mm. Each bar is one completed clip, sorted by change. Positive means a smaller gap.">解析值减优化值，单位毫米。每根线代表一条已完成的样本，按差值排序。正值表示间距缩小。</p>
+        <div id="chart"></div>
+        <p id="distribution" aria-live="polite"></p>
+      </div>
+      <p class="note" id="coverage"></p>
+      <div class="tools" id="lookup">
+        <input type="search" id="search" autocomplete="off" placeholder="搜索样本编号" aria-label="搜索样本编号">
+        <select id="status" aria-label="按结果筛选">
+          <option value="all" data-en="All records">全部记录</option>
+          <option value="smaller" data-en="Smaller gap">间距缩小</option>
+          <option value="larger" data-en="Larger gap">间距增大</option>
+          <option value="empty" data-en="No paired frames">无共同有效帧</option>
+          <option value="failed" data-en="Failed">处理失败</option>
+        </select>
+        <button type="button" id="reset" data-en="Reset">重置</button>
+      </div>
+      <div class="scroll" tabindex="0">
+        <table id="records">
+          <thead><tr>
+            <th data-en="Sequence ID">样本编号</th>
+            <th data-en="Valid frames">共同有效帧</th>
+            <th data-en="Parsed · mm">解析 · mm</th>
+            <th data-en="Refined · mm">优化 · mm</th>
+            <th data-en="Reduction · mm">间距缩小量 · mm</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="pager"><span id="range" aria-live="polite"></span>
+        <button id="back" data-en="Previous">上一页</button><button id="forward" data-en="Next">下一页</button>
+      </div>
+      <details><summary data-en="How to read a clip">如何理解一条记录</summary>
+        <p data-en="Only frame zero has measured depth. Gap and hand jerk are diagnostics, not accuracy. A zero without paired frames is a placeholder, not evidence of contact.">输入只有首帧实测深度。间距和手部抖动都是诊断指标，不能代替精度。没有共同有效帧时，原表中的零是占位值，不代表接触。</p>
+        <p data-en="Each record covers up to 120 frames. The valid fraction requires both input masks. On paired frames the code samples up to 192 hand and 384 object points, takes the closest pair, then averages across frames.">每条记录最多包含 120 帧。共同有效帧要求手和物体的输入掩码同时有效。每帧最多取 192 个手部点和 384 个物体点，求最近点对的距离，再对共同有效帧取平均。</p>
+        <p data-en="Very large gaps and incomplete coverage remain in the original export. Failures list the first recorded stage, not a diagnosis. Sources: per_sequence_metrics.csv, failed_clips.csv and overall_summary.json.">原始记录保留极端距离和缺帧样本。失败行列出最早记录失败的步骤，不代表根因。数据来自 per_sequence_metrics.csv、failed_clips.csv 和 overall_summary.json。</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span data-en="Offline evaluation only · No robot trials">仅离线评估 · 未做真机实验</span>
+    <a href="https://arxiv.org/abs/2509.14178">Gen2Real ↗</a>
+    <a href="https://github.com/jojo8888883/beng-thesis-hand-object-trajectory">GitHub ↗</a>
+    <a href="#cases" data-en="Top ↑">返回顶部 ↑</a>
+  </footer>
+  <img id="source" hidden alt="" src="data:image/png;base64,{{CASES}}">
+  <script id="payload" type="application/json">{{DATA}}</script>
+  <script>{{SCRIPT}}</script>
+</body>
+</html>

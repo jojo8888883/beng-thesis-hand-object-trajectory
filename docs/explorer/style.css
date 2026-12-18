@@ -1,0 +1,177 @@
+/* The blue / amber key follows the two point-cloud panels in the thesis. */
+:root {
+  --ink:#152d32; --muted:#52676a; --rule:#cdd8d4; --paper:#f7f8f4;
+  --teal:#006a60; --warm:#ae4821; --blue:#32699b;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; color:var(--ink); background:linear-gradient(150deg,#eaf3ee,transparent 42rem),var(--paper);
+  font:16px/1.6 "Avenir Next","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap { width:min(1140px,91%); margin:auto; }
+header { border-bottom:1px solid var(--rule); }
+.bar, nav, .brand, footer, .intro, .switch, .section-heading, .chart-heading,
+.scrub, .frame-controls, #frames, .legend, .caption, figcaption, .pager, .tools {
+  display:flex; align-items:center;
+}
+.bar { min-height:74px; gap:42px; }
+a { color:var(--teal); text-underline-offset:4px; font-weight:600; }
+a:hover { text-decoration:underline; }
+.brand { font:bold 25px Georgia,serif; letter-spacing:-1px; text-decoration:none; color:var(--ink); margin-right:auto; }
+.brand svg { margin-right:10px; }
+.brand em { margin-left:5px; color:var(--teal); font-weight:400; }
+nav { gap:30px; }
+nav a,footer a { text-decoration:none; color:var(--ink); }
+nav a, #language, footer { font-size:14px; }
+button,select,input {
+  font:inherit; font-size:14px; color:inherit; background:white; padding:8px 14px;
+  border:1px solid var(--rule); border-radius:6px; min-height:40px;
+}
+button,select,summary { cursor:pointer; }
+button { font-weight:600; }
+button:disabled { opacity:.4; cursor:default; }
+button:hover:not(:disabled),select:hover { border-color:var(--teal); }
+:focus-visible { outline:3px solid #db8120; outline-offset:3px; }
+#language { background:transparent; min-height:32px; padding:4px 12px; border-color:#adbfba; }
+h1,h2,h3,p,figure { margin:0; }
+h1,h2,h3 { line-height:1.18; letter-spacing:-.025em; }
+h1 { font-size:clamp(40px,4.4vw,64px); font-weight:650; }
+h2 { font-size:clamp(30px,3.1vw,44px); font-weight:620; }
+h3 { font-size:21px; }
+:lang(en) :is(h1,h2) { font-family:Georgia,serif; font-weight:normal; letter-spacing:-.045em; }
+.eyebrow,figcaption span,figcaption small,#case-id {
+  font:600 12px/1.45 var(--mono); letter-spacing:.075em; color:var(--teal);
+}
+.eyebrow { text-transform:uppercase; margin-bottom:15px; letter-spacing:.13em; }
+section { padding:62px 0; border-bottom:1px solid var(--rule); }
+#cases { padding-top:46px; }
+.intro,.section-heading,.chart-heading,.scrub { justify-content:space-between; gap:18px; }
+.intro { align-items:flex-end; margin-bottom:28px; }
+.lede { color:var(--muted); margin-top:12px; font-size:17px; }
+.switch { padding:3px; border:1px solid #c4d3ce; border-radius:9px; flex-shrink:0; }
+.switch button,#frames button { background:transparent; border-color:transparent; }
+button[aria-pressed="true"],#frames button[aria-pressed="true"] {
+  background:var(--ink); border-color:var(--ink); color:white;
+}
+.plate,.plot { border:1px solid var(--rule); background:white; border-radius:12px; overflow:hidden; }
+.plate { box-shadow:0 10px 35px #16312a08; }
+.film { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; }
+figure+figure { border-left:1px solid #dfe5e3; }
+figcaption { padding:15px 20px; gap:12px; font-size:16px; }
+figcaption span { font-weight:500; color:#567675; }
+figcaption small { margin-left:auto; font-weight:500; }
+.viewport { display:grid; place-items:center; aspect-ratio:1.19; margin:0 13px 14px; overflow:hidden; }
+.viewport>div { position:relative; overflow:hidden; border-radius:3px; }
+.viewport img { position:absolute; top:0; left:0; max-width:none; height:auto; }
+#rgb { border-radius:4px; }
+.scrub { border-top:1px solid var(--rule); padding:13px 20px; }
+.frame-controls, #frames { gap:8px; }
+.frame-controls button { font:600 14px var(--mono); padding:6px 11px; min-width:40px; }
+.frame-controls>button { font:22px/1 Georgia,serif; padding:5px 8px; }
+.legend { gap:18px; font-size:13px; color:var(--muted); }
+.legend span::before { content:""; display:inline-block; width:9px; height:9px; margin-right:7px; border-radius:50%; background:#f47e13; }
+.legend span+span::before { background:var(--blue); border-radius:2px; }
+.caption { flex-wrap:wrap; margin:22px 0 8px; gap:4px 18px; font-size:14px; }
+#case-id { color:var(--ink); letter-spacing:0; font-weight:500; font-size:14px; }
+.caption strong { font-family:var(--mono); }
+.caption a { margin-left:auto; }
+.footnote, .note, details,footer { color:var(--muted); font-size:14px; }
+.note { margin:18px 0; border-left:3px solid var(--teal); padding:2px 0 2px 14px; }
+details p { margin:10px 0; max-width:86ch; overflow-wrap:anywhere; }
+summary { color:var(--teal); font-weight:600; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; white-space:nowrap; font:14px/1.5 var(--mono); font-variant-numeric:tabular-nums; }
+th,td { border-bottom:1px solid var(--rule); text-align:right; padding:14px 11px; }
+th { color:var(--muted); font:600 13px/1.6 "Avenir Next","PingFang SC",sans-serif; }
+th:first-child,td:first-child { text-align:left; }
+td.failed { color:var(--warm); text-align:left; }
+#dex-table { margin:24px 0 0; overflow-x:auto; }
+#dex-table tr:nth-child(2) { background:#e5eeea; }
+#dex-table td:first-child { font-weight:bold; }
+#dex-table td span { margin-left:5px; font-size:12px; }
+.positive { color:var(--teal); }
+.negative { color:var(--warm); }
+.plot { margin:28px 0 20px; padding:24px; }
+.plot .footnote { margin-top:8px; }
+#chart svg { width:100%; display:block; height:205px; overflow:visible; }
+#chart { margin:16px 0; }
+#distribution { font-variant-numeric:tabular-nums; font-size:15px; font-weight:600; }
+.tools { gap:8px; padding:20px 0 10px; scroll-margin-top:20px; }
+#search { max-width:380px; flex:1; min-width:0; }
+#status { margin-left:auto; }
+.pager { gap:10px; padding:16px 0 26px; }
+#range { margin-right:auto; font:14px var(--mono); }
+footer { padding:30px 0 45px; gap:24px; }
+footer span { margin-right:auto; }
+@media(max-width:880px) {
+  .intro,.section-heading { align-items:flex-start; flex-direction:column; }
+  nav { gap:16px; }
+  .bar { gap:20px; }
+  .switch button { min-height:36px; }
+  .caption a { margin-left:0; }
+  figcaption { font-size:14px; padding:12px; gap:8px; }
+  .frame-controls,#frames { gap:4px; }
+  .scrub { padding:12px; }
+  .frame-controls button { padding:6px; }
+  .legend { gap:10px; }
+}
+@media(max-width:660px) {
+  .wrap { width:92%; }
+  .bar { flex-wrap:wrap; min-height:0; padding:12px 0; gap:12px; }
+  .brand { font-size:22px; }
+  nav { order:3; width:100%; gap:24px; }
+  section { padding:38px 0; }
+  #cases { padding-top:26px; }
+  .intro { gap:14px; margin-bottom:16px; }
+  h1 { font-size:clamp(32px,8.6vw,44px); }
+  h2 { font-size:27px; }
+  .eyebrow { font-size:10px; margin-bottom:10px; }
+  .lede { font-size:15px; margin-top:8px; }
+  .switch button { padding:6px 10px; font-size:13px; }
+  .film { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  figure:first-child { grid-column:1/-1; border-bottom:1px solid var(--rule); }
+  figure:nth-child(2) { border-left:0; }
+  .viewport { margin:0 5px 7px; }
+  #rgb { width:min(75%,265px); margin:0 auto 12px; }
+  figcaption { padding:8px 10px; font-size:13px; gap:6px; }
+  figcaption span,figcaption small { font-size:10px; }
+  .scrub { flex-direction:column; gap:9px; padding:9px 4px; }
+  .frame-controls button { font-size:12px; padding:5px; min-width:32px; min-height:35px; }
+  .legend { font-size:12px; gap:14px; }
+  .caption { gap:5px 10px; margin-top:13px; font-size:13px; }
+  #case-id { width:100%; font-size:12px; }
+  .caption a { width:100%; }
+  .plot { padding:14px; }
+  .chart-heading { flex-wrap:wrap; gap:10px; }
+  h3 { font-size:18px; }
+  #chart svg { height:160px; }
+  .tools { flex-wrap:wrap; }
+  #search { flex-basis:100%; max-width:none; }
+  #status { margin-left:0; flex:1; }
+  footer { flex-wrap:wrap; gap:12px 22px; }
+  footer span { flex-basis:100%; }
+}
+@media(max-width:750px) {
+  table,tbody { display:block; font-size:13px; }
+  thead { position:absolute; clip-path:inset(100%); width:1px; overflow:hidden; }
+  tbody tr { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--rule); padding:8px 0; }
+  td { padding:6px; border:none; text-align:left; }
+  td:first-child, td[colspan] { grid-column:1/-1; white-space:normal; overflow-wrap:anywhere; }
+  td:first-child { font-weight:bold; }
+  td[data-metric]::before { content:attr(data-metric); display:block; font:12px/1.6 "Avenir Next","PingFang SC",sans-serif; color:var(--muted); }
+  #dex-table td span { display:block; margin-left:0; }
+  .pager button { padding:6px 9px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  html { scroll-behavior:smooth; }
+  .plate { animation:develop .42s ease-out; }
+  @keyframes develop { from { opacity:.65; transform:translateY(5px); } }
+}
+@media print {
+  .wrap { width:100%; }
+  section { break-inside:avoid; padding:12px 0; }
+  .tools, nav, #language, .frame-controls>button, button[aria-pressed=false] { display:none; }
+  .switch { border:none; }
+}
